@@ -22,7 +22,7 @@ export default defineConfig({
 
   themeConfig: {
     nav: [
-      { text: '前言', link: '/README' },
+      { text: '首页', link: '/' },
       { text: '第 1 章', link: '/01-hello-llm' },
       {
         text: '配套代码',
@@ -31,10 +31,6 @@ export default defineConfig({
     ],
 
     sidebar: [
-      {
-        text: '开始之前',
-        items: [{ text: '前言：这本小册写给谁', link: '/README' }],
-      },
       {
         text: '第一部分 · 协议层',
         collapsed: false,
@@ -54,24 +50,24 @@ export default defineConfig({
         ],
       },
       {
-        text: '第三部分 · 长寿命会话',
+        text: '第三部分 · 技能与会话',
         collapsed: false,
         items: [
-          { text: '7 · 会话持久化与多会话', link: '/07-sessions' },
-          { text: '8 · 上下文压缩', link: '/08-compaction' },
-          { text: '9 · 取消与恢复', link: '/09-abort-resume' },
-          { text: '10 · 排队：steering 和 follow-up', link: '/10-queueing' },
+          { text: '7 · 技能', link: '/07-skills' },
+          { text: '8 · 会话持久化与多会话', link: '/08-sessions' },
+          { text: '9 · 会话导航与分支管理', link: '/09-session-navigation' },
+          { text: '10 · 系统提示与项目上下文', link: '/10-system-prompt' },
+          { text: '11 · 上下文压缩', link: '/11-compaction' },
         ],
       },
       {
         text: '第四部分 · 做成产品',
         collapsed: false,
         items: [
-          { text: '11 · 系统提示与项目上下文', link: '/11-system-prompt' },
           { text: '12 · 多供应商抽象', link: '/12-providers' },
           { text: '13 · 终端 UI 与交互模式', link: '/13-tui' },
-          { text: '14 · 扩展系统', link: '/14-extensions' },
-          { text: '15 · 组装 mini-pi', link: '/15-mini-pi' },
+          { text: '14 · 取消、恢复与排队', link: '/14-abort-resume-queueing' },
+          { text: '15 · 扩展系统', link: '/15-extensions' },
         ],
       },
     ],
