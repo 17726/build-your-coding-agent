@@ -569,8 +569,6 @@ for (let i = matches.length - 1; i >= 0; i--) {
 
 关键就是③的**逆序**：先改文件末尾的，再改前面的——后面的内容怎么变，都影响不到前面已经记好的 index。这比"每应用一个就重新匹配一遍"既快又不会出"改完的文本恰好又匹配上了"的怪事。整个多处替换的流程：
 
-![多处 edit：逆序应用](images/ch05-edit-multi-flow.png)
-
 ### 第四版：CRLF 和 BOM——"明明一样却匹配不上"
 
 在 Windows 同事的仓库里跑，edit 频繁报 `Could not find oldText`，可肉眼看 `oldText` 和文件内容**一模一样**。
@@ -688,8 +686,6 @@ function makeEditTool(cwd: string): Tool {
 ```
 
 四版叠完，整个 edit 的执行流程是这样的：
-
-![edit 工具的执行流程](images/ch05-edit-flow.png)
 
 读进来先"消毒"（BOM、行尾），匹配阶段两道闸（找不到拒绝、不唯一拒绝），改的时候逆序，写回去原样还原——每一步都对应前面踩过的一个坑。
 
